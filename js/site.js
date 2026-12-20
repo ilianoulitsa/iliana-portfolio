@@ -1,95 +1,89 @@
 /* ==========================================================
    Projects — to add work, add an entry here.
-   cat:      branding | social | newsletter | print
-   color:    the project's colour (card, index row, lightbox)
-   ink:      text colour on top of it ("dark" for light colours)
-   featured: shown as a big stacking card (keep ~6), with `desc`
-   images:   first one is the cover
+   cat:    logo | social | newsletter | flyer
+   images: first one is the cover
+   The site shows the categories in ORDER, then lists every project.
    ========================================================== */
+const ORDER = ["logo", "social", "newsletter", "flyer"];
 const CATS = {
-  branding:   "Brand Identity",
+  logo:       "Logos",
   social:     "Social Media",
   newsletter: "Newsletter",
-  print:      "Print",
+  flyer:      "Flyer",
 };
 
 const L = "img/logos/", S = "img/social_media/", N = "img/newsletter/", F = "img/flyer/";
 
 const PROJECTS = [
-  { title: "Agates Winery", cat: "branding", color: "#7A1F3D", featured: true,
-    desc: "Label design and identity for a Greek red wine.",
+  { title: "Agates Winery", cat: "logo",
     images: [L + "ahatis/mockup_bottle.jpg", L + "ahatis/Mockup_bottle_wine_agates.jpg", L + "ahatis/logo_mockup_toixos.jpg"] },
-  { title: "Little Garden", cat: "branding", color: "#2F6B4F", featured: true,
-    desc: "Logo, signage and packaging.",
+  { title: "Little Garden", cat: "logo",
     images: [L + "little_garden/pinakida.jpg", L + "little_garden/mix.jpg", L + "little_garden/cups.jpg"] },
-  { title: "Eco Berries", cat: "social", color: "#4A3B8F", featured: true,
-    desc: "An ongoing social media campaign for organic berries and nuts.",
+  { title: "Eco Berries", cat: "social",
     images: [S + "1.eco/giveaway_blueberies.jpg", S + "1.eco/3+1_logoi_berries.jpg", S + "1.eco/afepsima_mirtilou_4.jpg",
       S + "1.eco/amugdala_wma_17_b.jpg", S + "1.eco/blackberries_j.jpg", S + "1.eco/blueberry_g.jpg",
       S + "1.eco/frozen_mix_berries.jpg", S + "1.eco/giveaway_amigdala_b.jpg", S + "1.eco/karidi_mualo.jpg",
       S + "1.eco/xartis_b.jpg", S + "1.eco/ximos_mirtilou_z.jpg"] },
-  { title: "Diadrasi Theatre", cat: "branding", color: "#EE2A4F", featured: true,
-    desc: "Logo and collateral for a theatre group.",
+  { title: "Diadrasi Theatre", cat: "logo",
     images: [L + "diadrasi/mockup_skini.jpg", L + "diadrasi/mockup_tsanta_flyer.jpg", L + "diadrasi/theatro_mockup.jpg"] },
-  { title: "Zen10", cat: "branding", color: "#F26A43", featured: true,
-    desc: "Logo, packaging and carrier bags.",
+  { title: "Zen10", cat: "logo",
     images: [L + "zen10/box.jpg", L + "zen10/bag.jpg", L + "zen10/fraoules_b.jpg"] },
-  { title: "Lulumelon", cat: "newsletter", color: "#F28DB2", ink: "dark", featured: true,
-    desc: "Seasonal email newsletters for a kids' fashion brand.",
+  { title: "Lulumelon", cat: "newsletter",
     images: [N + "lulumelon/lulumelon_xmas_mockup.jpg", N + "lulumelon/lulumelon_cyber_monday_mockup.jpg", N + "lulumelon/lulumelon_mockup.jpg"] },
 
-  { title: "TaskCode", cat: "branding", color: "#0E7C7B",
+  { title: "TaskCode", cat: "logo",
     images: [L + "taskcode/Business_Card_b.jpg", L + "taskcode/metal.jpg", L + "taskcode/wall.jpg"] },
-  { title: "Pharmacy & Beauty", cat: "social", color: "#2C9396",
+  { title: "Pharmacy & Beauty", cat: "social",
     images: [S + "2.farmakeio/organic_shop_bodywash_bathfoam.jpg", S + "2.farmakeio/aloe_colors_intothesun.jpg",
       S + "2.farmakeio/avgerinos_body_mist.jpg", S + "2.farmakeio/avgerinos_ekptosi.jpg", S + "2.farmakeio/avgerinos_primer.jpg",
       S + "2.farmakeio/lavish_care_foundation.jpg", S + "2.farmakeio/mesaudaskin_light_clear.jpg",
       S + "2.farmakeio/mesaude_skin_hydraware.jpg", S + "2.farmakeio/miss_kay_aromata.jpg",
       S + "2.farmakeio/natura_siberica_biome_cleanser.jpg", S + "2.farmakeio/rilastil_kremaxerion_lipstick.jpg",
       S + "2.farmakeio/youthlab_masks.jpg", S + "2.farmakeio/youthlab_vit_c.jpg"] },
-  { title: "Asklipios Trifold", cat: "print", color: "#1E4FA3",
+  { title: "Asklipios Trifold", cat: "flyer",
     images: [F + "asklipios/mockup_mesa.jpg", F + "asklipios/mockup_ola.jpg", F + "asklipios/mockup_piso.jpg"] },
-  { title: "Sportswear", cat: "social", color: "#D7263D",
+  { title: "Sportswear", cat: "social",
     images: [S + "5.athlitika/trending_now_converce.jpg", S + "5.athlitika/adidas_vs_pace.jpg", S + "5.athlitika/converse_gunaikeio.jpg",
       S + "5.athlitika/converse_paidika.jpg", S + "5.athlitika/game_set_match.jpg", S + "5.athlitika/Puma_ready.jpg",
       S + "5.athlitika/under_armour_gs_lockdown.jpg"] },
-  { title: "Eco Newsletter", cat: "newsletter", color: "#7D8B2A",
+  { title: "Eco Newsletter", cat: "newsletter",
     images: [N + "eco/xiroi_karpoi.jpg", N + "eco/berries_mockup.jpg", N + "eco/xristougeniatikes_suntages_mockup.jpg"] },
-  { title: "Fashion Retail", cat: "social", color: "#E85C8A",
+  { title: "Fashion Retail", cat: "social",
     images: [S + "6.rouxa/summer_sales_cc.jpg", S + "6.rouxa/kapela_oriz.jpg", S + "6.rouxa/key.jpg", S + "6.rouxa/magio_square.jpg",
       S + "6.rouxa/mayfair_karl_tzin_poukamiso.jpg", S + "6.rouxa/mayfair_pinko_mini_love_bag.jpg"] },
-  { title: "Home Textiles", cat: "social", color: "#25A9B8",
+  { title: "Home Textiles", cat: "social",
     images: [S + "3.eidi_spitiou/palamaiki_paidiki_petseta_thalassis.jpg", S + "3.eidi_spitiou/guy_laroche_petsetes_thalassis.jpg",
       S + "3.eidi_spitiou/nef_nef_paploma_mono_will_dance.jpg", S + "3.eidi_spitiou/petsetes_b.jpg",
       S + "3.eidi_spitiou/rixtari_kanape_horizontal.jpg", S + "3.eidi_spitiou/summer_giveaway.jpg"] },
-  { title: "Digital Markt", cat: "print", color: "#F59E0B", ink: "dark",
+  { title: "Digital Markt", cat: "flyer",
     images: [F + "digital_markt/mockup_b.jpg"] },
-  { title: "Respawn Paintball", cat: "social", color: "#FF5A1F",
+  { title: "Respawn Paintball", cat: "social",
     images: [S + "7.paintball/respawn.jpg",
       S + "7.paintball/SnapInsta.to_488205702_1171420551595541_6270127727000922556_n.jpg",
       S + "7.paintball/SnapInsta.to_488961052_1177546350982961_2902190016765277787_n.jpg",
       S + "7.paintball/SnapInsta.to_489456913_1176814567722806_2446642293216048711_n.jpg",
       S + "7.paintball/SnapInsta.to_490022059_1179433497460913_5514216598474655233_n.jpg"] },
-  { title: "Real Estate", cat: "social", color: "#1F9E8F",
+  { title: "Real Estate", cat: "social",
     images: [S + "4.mesitiko/diafimisi_meta_katheto.jpg", S + "4.mesitiko/spiti_oneiron.jpg",
       S + "4.mesitiko/to_spiti_pou_anazitas_b.jpg", S + "4.mesitiko/Vanguard_xalandri.jpg"] },
-  { title: "Comoprof Black Friday", cat: "social", color: "#2A2826",
+  { title: "Comoprof Black Friday", cat: "social",
     images: [S + "eidi_peripoiisis/comoprof_blackfriday_vafes_mallion.jpg", S + "eidi_peripoiisis/comoprof_blackfriday_avgerinos.jpg",
       S + "eidi_peripoiisis/comoprof_blackfriday_mixanes_kourematos.jpg", S + "eidi_peripoiisis/comoprof_blackfriday_sesouar_mallion.jpg"] },
-  { title: "Pet Shop", cat: "social", color: "#8DB600", ink: "dark",
+  { title: "Pet Shop", cat: "social",
     images: [S + "petshop/skulotrofes.jpg", S + "petshop/gatotrofes.jpg", S + "petshop/paixnidia_skulou.jpg"] },
-  { title: "Health Services", cat: "social", color: "#F08A24", ink: "dark",
+  { title: "Health Services", cat: "social",
     images: [S + "upiresies_ugeias/sixnes_erotiseis_a.jpg", S + "upiresies_ugeias/dorean_sunedria.jpg", S + "upiresies_ugeias/kuklos_ponou.jpg",
       S + "upiresies_ugeias/metakomizoume.jpg", S + "upiresies_ugeias/quiz_ponos_meta_kalokairi-01.jpg"] },
 ];
+
+// keep the list grouped in category order (01 Logos, 02 Social, ...)
+PROJECTS.sort((x, y) => ORDER.indexOf(x.cat) - ORDER.indexOf(y.cat));
 
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const src = (p) => p.split("/").map(encodeURIComponent).join("/"); // '+' in file names
-const inkOf = (p) => (p.ink === "dark" ? "#151413" : "#FFFFFF");
-const vars = (p) => `--c:${p.color};--ink:${inkOf(p)}`;
 const pad = (n) => String(n).padStart(2, "0");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -103,28 +97,48 @@ const io = "IntersectionObserver" in window
 const reveal = (el) => (io ? io.observe(el) : el.classList.add("is-in"));
 
 /* ==========================================================
-   FEATURED — sticky stacking cards
+   CATEGORIES — sticky stacking cards, each with a collage
+   of images from many projects in that category
    ========================================================== */
-const featured = PROJECTS.map((p, i) => ({ p, i })).filter((x) => x.p.featured);
-$("#feat-count").textContent = `${pad(featured.length)} projects`;
+// tile positions live in the CSS (.collage-6 / .collage-4), desktop and mobile
+// take images round-robin, so every project in the category shows up
+function pickTiles(list) {
+  const tiles = [];
+  for (let k = 0; tiles.length < 6; k++) {
+    let added = false;
+    for (const x of list) if (x.p.images[k] && tiles.length < 6) { tiles.push({ ...x, k }); added = true; }
+    if (!added) break;
+  }
+  return tiles.slice(0, tiles.length >= 6 ? 6 : 4);
+}
+
+$("#feat-count").textContent = `${pad(ORDER.length)} categories`;
 const stack = $("#stack");
-stack.innerHTML = featured.map(({ p, i }, n) => `
-  <article class="feat" style="${vars(p)};--n:${n}" data-i="${i}">
+stack.innerHTML = ORDER.map((cat, n) => {
+  const list = PROJECTS.map((p, i) => ({ p, i })).filter((x) => x.p.cat === cat);
+  const tiles = pickTiles(list);
+  return `
+  <article class="feat" style="--n:${n}">
     <div class="feat__inner">
       <div class="feat__text">
-        <span class="feat__num">${pad(n + 1)} / ${pad(featured.length)}</span>
+        <span class="feat__num">${pad(n + 1)}/${pad(ORDER.length)}</span>
         <div>
-          <p class="feat__cat">${CATS[p.cat]}</p>
-          <h3 class="feat__title">${esc(p.title)}</h3>
-          <p class="feat__desc">${esc(p.desc || "")}</p>
-          <button class="feat__btn" data-open="${i}">View project <span>${p.images.length} images →</span></button>
+          <h3 class="feat__title">${CATS[cat]}</h3>
+          <ul class="feat__list">${list.map((x) =>
+            `<li><button data-open="${x.i}">${esc(x.p.title)}</button></li>`).join("")}</ul>
+          <a href="#index" class="feat__btn" data-jump="${cat}">View all <span>${pad(list.length)} ${list.length > 1 ? "projects" : "project"} →</span></a>
         </div>
       </div>
-      <button class="feat__collage" data-open="${i}" aria-label="Open ${esc(p.title)}">
-        ${p.images.slice(0, 3).map((im, k) => `<img class="c${k}" src="${src(im)}" alt="" loading="lazy" decoding="async">`).join("")}
-      </button>
+      <div class="feat__collage collage-${tiles.length}">${tiles.map((t, j) => {
+        return `<button class="tile" data-open="${t.i}" data-img="${t.k}" aria-label="${esc(t.p.title)}"
+          style="--d:${(j % 3) * 12 + 14}">
+          <img src="${src(t.p.images[t.k])}" alt="" loading="lazy" decoding="async">
+          <span class="tile__name">${esc(t.p.title)}</span>
+        </button>`;
+      }).join("")}</div>
     </div>
-  </article>`).join("");
+  </article>`;
+}).join("");
 
 // earlier cards shrink & dim as the next one slides over them
 const feats = $$(".feat", stack);
@@ -148,10 +162,9 @@ if (!reduceMotion) {
   stackFx();
 }
 
-// gentle parallax tilt of the collage following the mouse
+// the collage drifts gently with the mouse (each tile at its own depth)
 if (canHover && !reduceMotion) {
-  feats.forEach((card) => {
-    const col = $(".feat__collage", card);
+  $$(".feat__collage", stack).forEach((col) => {
     col.addEventListener("mousemove", (e) => {
       const r = col.getBoundingClientRect();
       col.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
@@ -162,11 +175,11 @@ if (canHover && !reduceMotion) {
 }
 
 /* ==========================================================
-   INDEX — list with colour fill + cursor-following preview
+   INDEX — every project, with a cursor-following preview
    ========================================================== */
 const rows = $("#rows");
 rows.innerHTML = PROJECTS.map((p, i) => `
-  <li class="row" data-cat="${p.cat}" data-i="${i}" style="${vars(p)}">
+  <li class="row" data-cat="${p.cat}" data-i="${i}">
     <button class="row__btn" data-open="${i}">
       <span class="row__num">${pad(i + 1)}</span>
       <img class="row__thumb" src="${src(p.images[0])}" alt="" loading="lazy" decoding="async">
@@ -193,7 +206,7 @@ function setFilter(f) {
     rows.classList.remove("is-switching");
   }, 200);
 }
-// the coloured words in the intro jump to a filtered index
+// "View all" on a category card jumps to the filtered list
 $$("[data-jump]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.jump)));
 
 // cursor-following preview (desktop only)
@@ -214,7 +227,6 @@ if (canHover) {
     row.addEventListener("mouseenter", () => {
       const p = PROJECTS[+row.dataset.i];
       active = p; k = 0;
-      peek.style.setProperty("--c", p.color);
       peekImg.src = src(p.images[0]);
       peek.classList.add("is-on");
       clearInterval(cycle);
@@ -233,7 +245,7 @@ if (canHover) {
 }
 
 /* ==========================================================
-   LIGHTBOX — takes the project's colour
+   LIGHTBOX
    ========================================================== */
 const lb = $("#lightbox"), lbImg = $("#lb-img"), lbThumbs = $("#lb-thumbs");
 let cur = null, idx = 0, lastFocus = null;
@@ -249,9 +261,8 @@ function show(i) {
   new Image().src = src(cur.images[(idx + 1) % cur.images.length]);
 }
 
-function open(p) {
+function open(p, start = 0) {
   cur = p; lastFocus = document.activeElement;
-  lb.style.cssText = vars(p);
   $("#lb-title").textContent = p.title;
   $("#lb-cat").textContent = "— " + CATS[p.cat];
   const multi = p.images.length > 1;
@@ -262,7 +273,7 @@ function open(p) {
   lb.hidden = false;
   document.body.classList.add("no-scroll");
   peek.classList.remove("is-on");
-  show(0);
+  show(start);
   $("#lb-close").focus();
 }
 
@@ -275,7 +286,7 @@ function close() {
 
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-open]");
-  if (t) open(PROJECTS[+t.dataset.open]);
+  if (t) open(PROJECTS[+t.dataset.open], +(t.dataset.img || 0));
 });
 $("#lb-close").addEventListener("click", close);
 $("#lb-prev").addEventListener("click", () => show(idx - 1));
